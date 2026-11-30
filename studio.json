@@ -1,0 +1,248 @@
+{
+  "brand": {
+    "name": "Pink Panther",
+    "tagline": "Estudio de Tatuajes",
+    "city": "Valencia",
+    "neighborhood": "Jesús",
+    "year": "2026"
+  },
+  "seo": {
+    "title": "PINK PANTHER — Estudio de Tatuajes en Valencia (Av. de Giorgeta)",
+    "description": "Pink Panther Tattoo Shop en Valencia (Avinguda de Giorgeta, 60). Realismo Black & Grey, Lettering, Oriental, Blackwork y piezas personalizadas bajo protocolo sanitario homologado."
+  },
+  "contact": {
+    "whatsapp": "34692437370",
+    "phone_display": "+34 692 43 73 70",
+    "instagram_handle": "pinkpanthertattooshopvlc",
+    "instagram_url": "https://www.instagram.com/pinkpanthertattooshopvlc/",
+    "address": "Avinguda de Giorgeta, 60 · 46007 València",
+    "schedule": "Lunes a Sábado · 10:00 a 20:00",
+    "maps_query": "Pinkpanther Tattoo Shop, Avinguda de Giorgeta 60, 46007 València, España",
+    "whatsapp_default_msg": "Hola Pink Panther, quiero pedir presupuesto para un tatuaje."
+  },
+  "legal": {
+    "company_name": "Pinkpanther Tattoo Shop Valencia",
+    "legal_address": "Avinguda de Giorgeta, 60, 46007 València, Valencia, España",
+    "health_registry_region": "Comunitat Valenciana",
+    "nif_cif": "",
+    "email": ""
+  },
+  "images": {
+    "hero_desktop": "assets/images/homedesktop.png",
+    "hero_mobile": "assets/images/homemobile.png",
+    "studio_space": "assets/images/studio-space.jpg"
+  },
+  "works_section": {
+    "statement_html": "Piezas reales <span>sin filtros ni retoques.</span> Tinta sólida, sombras limpias y cicatrización honesta <span>en nuestra piel.</span>",
+    "items": [
+      {
+        "image": "assets/images/tattoo-01.jpg",
+        "alt": "Tatuaje de realismo dark de demonio con cuernos, cráneo y ojos ámbar en pierna",
+        "title": "Demonio y cráneo",
+        "category": "realismo",
+        "artist": "Pink Panther Tattoo",
+        "style_label": "Realismo Dark · 6h sesión",
+        "year": "2025",
+        "caption": "REALISMO / PINK PANTHER VALENCIA · GEMELO · SESIÓN DE 6 HORAS — SOMBRAS BLACK & GREY Y DETALLE ÁMBAR"
+      },
+      {
+        "image": "assets/images/tattoo-02.jpg",
+        "alt": "Tatuaje de realismo black and grey de samurái oni con katana y tigre en brazo",
+        "title": "Samurái Oni y tigre",
+        "category": "realismo",
+        "artist": "Rubén Alonso",
+        "style_label": "Realismo · Brazo completo",
+        "year": "2025",
+        "caption": "REALISMO / RUBÉN ALONSO · BRAZO COMPLETO · BLACK & GREY — SAMURÁI ONI, KATANA Y TIGRE"
+      },
+      {
+        "image": "assets/images/tattoo-03.jpg",
+        "alt": "Tatuaje de lettering Never give up combinado con retrato de payaso en antebrazo",
+        "title": "Never give up",
+        "category": "lettering",
+        "artist": "Rubén Alonso",
+        "style_label": "Lettering & Realismo · Antebrazo",
+        "year": "2025",
+        "caption": "LETTERING & REALISMO / RUBÉN ALONSO · ANTEBRAZO · BLACK & GREY — CALIGRAFÍA CUSTOM Y RETRATO DARK"
+      },
+      {
+        "image": "assets/images/tattoo-04.jpg",
+        "alt": "Tatuaje realista de Poseidón con tridente, gran tiburón blanco y navío en tormenta",
+        "title": "Poseidón y tiburón",
+        "category": "realismo",
+        "artist": "Pink Panther Tattoo",
+        "style_label": "Realismo · Pierna completa",
+        "year": "2025",
+        "caption": "REALISMO / PINK PANTHER VALENCIA · PIERNA · BLACK & GREY — MITOLOGÍA MARINA Y DETALLE ACUÁTICO"
+      },
+      {
+        "image": "assets/images/tattoo-05.jpg",
+        "alt": "Manga completa de realismo religioso con Cristo, calvario y retrato en sombras",
+        "title": "Fe y calvario",
+        "category": "realismo",
+        "artist": "Pink Panther Tattoo",
+        "style_label": "Realismo · Manga completa",
+        "year": "2025",
+        "caption": "REALISMO / PINK PANTHER VALENCIA · MANGA COMPLETA · BLACK & GREY — COMPOSICIÓN RELIGIOSA EN SOMBRAS"
+      },
+      {
+        "image": "assets/images/tattoo-06.jpg",
+        "alt": "Tatuaje blackwork de Jack Skellington en antebrazo con negros sólidos",
+        "title": "Jack Skellington",
+        "category": "blackwork",
+        "artist": "Pink Panther Tattoo",
+        "style_label": "Blackwork · Antebrazo",
+        "year": "2025",
+        "caption": "BLACKWORK / PINK PANTHER VALENCIA · ANTEBRAZO · TINTA SÓLIDA — CONTRASTE Y SOMBRAS ORGÁNICAS"
+      }
+    ]
+  },
+  "artist": {
+    "role_eyebrow": "Equipo residente · Pink Panther Valencia",
+    "name": "Rubén Alonso",
+    "specialty": "Realismo Black & Grey & Lettering",
+    "image": "assets/images/artist-01.jpg",
+    "alt": "Rubén Alonso, artista residente en Pink Panther Tattoo Shop Valencia"
+  },
+  "team": [
+    {
+      "name": "Esther Ghidoni",
+      "role": "Artista residente",
+      "specialty": "Fine Line, Microrealismo & Color",
+      "image": "assets/images/artist-02.jpg",
+      "alt": "Esther Ghidoni, tatuadora residente en Pink Panther Tattoo Shop Valencia"
+    },
+    {
+      "name": "Daniel Benlloch",
+      "role": "Artista residente",
+      "specialty": "Realismo Black & Grey & Sombras",
+      "image": "assets/images/artist-03.jpg",
+      "alt": "Daniel Benlloch tatuando en Pink Panther Tattoo Shop Valencia"
+    },
+    {
+      "name": "Sergio Suárez",
+      "role": "Artista residente",
+      "specialty": "Realismo Chicano & Retrato",
+      "image": "assets/images/artist-04.jpg",
+      "alt": "Sergio Suárez tatuando en Pink Panther Tattoo Shop Valencia"
+    }
+  ],
+  "showcase": {
+    "eyebrow": "Archivo técnico · Sin filtros",
+    "heading": "Piezas en detalle",
+    "items": [
+      {
+        "image": "assets/images/tattoo-07.jpg",
+        "alt": "Tatuaje de realismo chicano de mujer payasa en blanco y negro",
+        "tab_title": "Retrato Chicano",
+        "tab_subtitle": "Realismo · Sergio Suárez",
+        "stage_title": "Retrato Chicano en grises",
+        "desc": "Retrato hiperrealista en blanco y negro con sombreado suave en rostro y manos, trabajando volúmenes limpios y brillos naturales en los ojos.",
+        "artist": "Sergio Suárez",
+        "zone": "Pierna / Muslo",
+        "duration": "Sesión completa · Black & Grey",
+        "style": "Realismo"
+      },
+      {
+        "image": "assets/images/tattoo-08.jpg",
+        "alt": "Tatuaje oriental de dragón japonés y máscara Hannya con flores de cerezo",
+        "tab_title": "Dragón y Hannya",
+        "tab_subtitle": "Oriental · Pink Panther",
+        "stage_title": "Dragón japonés y máscara Hannya",
+        "desc": "Escamas detalladas, textura en cuernos y contraste nítido en tinta negra con degradados suaves entre flores de cerezo sobre el antebrazo.",
+        "artist": "Pink Panther Tattoo",
+        "zone": "Antebrazo interior",
+        "duration": "Sesión de detalle · Oriental",
+        "style": "Oriental"
+      },
+      {
+        "image": "assets/images/tattoo-09.jpg",
+        "alt": "Tatuaje de realismo dark de calavera de faraón egipcio con cobra en antebrazo",
+        "tab_title": "Faraón y calavera",
+        "tab_subtitle": "Realismo Dark · Pink Panther",
+        "stage_title": "Calavera de faraón en antebrazo",
+        "desc": "Textura de piedra agrietada, negros profundos en cuencas y sombreado orgánico adaptado a la musculatura del antebrazo.",
+        "artist": "Pink Panther Tattoo",
+        "zone": "Antebrazo completo",
+        "duration": "Sesión completa · Black & Grey",
+        "style": "Realismo"
+      },
+      {
+        "image": "assets/images/tattoo-10.jpg",
+        "alt": "Tatuaje realista de Tutankamón, pirámides, esfinge y ojo de Horus en brazo",
+        "tab_title": "Tutankamón y pirámides",
+        "tab_subtitle": "Realismo · Sergio Suárez",
+        "stage_title": "Manga egipcia de Tutankamón",
+        "desc": "Composición continua de hombro y brazo integrando sarcófago de Tutankamón, pirámides, esfinge y jeroglíficos con transiciones suaves.",
+        "artist": "Sergio Suárez",
+        "zone": "Brazo completo",
+        "duration": "Doble sesión · Black & Grey",
+        "style": "Realismo"
+      }
+    ]
+  },
+  "reviews": {
+    "title": "Clientes que confían en nuestra tinta.",
+    "subtitle": "Opiniones reales sobre el trato cercano en Giorgeta, la higiene de las cabinas y el acabado tras la curación.",
+    "items": [
+      {
+        "quote": "\"Me hice media manga en realismo black & grey con Rubén y el resultado superó cualquier expectativa.\"",
+        "detail": "Desde el primer boceto hasta los últimos detalles de sombra se nota la experiencia. El estudio impecable y muy cómodo.",
+        "author": "Alejandro Vidal",
+        "initials": "AV",
+        "style": "Realismo Black & Grey"
+      },
+      {
+        "quote": "\"Esther tiene una mano increíble para la línea fina y los detalles delicados. Cero prisas y trato de diez.\"",
+        "detail": "El ambiente en el estudio es cercano, con buena música y máxima limpieza. Te hacen sentir tranquilo desde que entras.",
+        "author": "Paula Navarro",
+        "initials": "PN",
+        "style": "Fine Line"
+      },
+      {
+        "quote": "\"Fui a por un retrato grande en la pierna y la precisión de Sergio en los sombreados es brutal.\"",
+        "detail": "Material abierto delante de ti, asesoramiento honesto sobre el tamaño ideal y seguimiento claro durante toda la curación.",
+        "author": "Marcos Serrano",
+        "initials": "MS",
+        "style": "Realismo Chicano"
+      },
+      {
+        "quote": "\"Repetiría sin dudarlo. Daniel cuidó cada milímetro del diseño y la cicatrización quedó perfecta.\"",
+        "detail": "Presupuesto rápido por WhatsApp, puntualidad en la cita y atención profesional en pleno centro de Giorgeta.",
+        "author": "Laura Belmonte",
+        "initials": "LB",
+        "style": "Blackwork & Sombras"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "¿Cómo reservo cita y cómo funciona la señal?",
+      "answer": "Escríbenos por WhatsApp con tu idea, zona del cuerpo y tamaño aproximado. Para bloquear día y cabina solicitamos una señal (por Bizum, tarjeta o en el estudio) que se descuenta íntegramente del precio final del tatuaje. Si necesitas cambiar la fecha, avísanos con al menos 48 horas de antelación."
+    },
+    {
+      "question": "¿Hacéis tanto piezas grandes en realismo como mini-tatuajes?",
+      "answer": "Sí. Nuestro equipo en Avinguda de Giorgeta, 60 cubre desde proyectos grandes en realismo black & grey, oriental y lettering hasta piezas en línea fina y mini-tatuajes personalizados."
+    },
+    {
+      "question": "¿Qué cuidados debo seguir después de tatuarme?",
+      "answer": "Al terminar la sesión protegemos la pieza y te damos las pautas completas: lavado suave con jabón neutro, crema regeneradora en capa fina, evitar sol directo, piscina o mar durante los primeros 15 días y nunca arrancar las pieles."
+    },
+    {
+      "question": "¿Cuál es la edad mínima para tatuarse en el estudio?",
+      "answer": "Es imprescindible tener 18 años cumplidos y presentar DNI, NIE o pasaporte en vigor el día de la cita. No tatuamos a menores de edad."
+    },
+    {
+      "question": "¿Qué métodos de pago aceptáis?",
+      "answer": "Aceptamos efectivo, tarjeta bancaria y Bizum directamente en el estudio. Todos los presupuestos se cierran con claridad antes de empezar la sesión."
+    }
+  ],
+  "triage": {
+    "styles": ["Realismo", "Blackwork", "Oriental", "Lettering", "Fine Line", "A consultar"],
+    "slots": [
+      { "label": "Flexible", "value": "Flexible", "default": true },
+      { "label": "Mañana", "value": "Mañana (10:00–14:00)", "default": false },
+      { "label": "Tarde", "value": "Tarde (15:30–20:00)", "default": false }
+    ]
+  }
+}
