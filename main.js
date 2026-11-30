@@ -1191,6 +1191,125 @@
     updatePreview();
   };
 
+  /* ------------------------------------------------------------------------
+     10. Demo Auto-Scroll Mode (?demo=1 — Smooth 60fps Video Presentation)
+     ------------------------------------------------------------------------ */
+  const initDemoAutoScroll = () => {
+    const params = new URLSearchParams(window.location.search);
+    const demoFlag = params.get('demo');
+    if (demoFlag !== '1' && demoFlag !== 'true') return;
+
+    const defaultSpeed = window.innerWidth < 768 ? 135 : 175;
+    const parsedSpeed = Number(params.get('speed'));
+    const speed = Number.isFinite(parsedSpeed) && parsedSpeed > 20 ? parsedSpeed : defaultSpeed;
+
+    const parsedPause = Number(params.get('pause'));
+    const initialPause = Number.isFinite(parsedPause) && parsedPause >= 0 ? parsedPause : 1500;
+
+    let cancelled = false;
+    let rafId = null;
+    let showcaseDone = false;
+    let showcasePaused = false;
+
+    const onUserInterrupt = (event) => {
+      if (event.type === 'keydown' && !['Escape', ' ', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+        return;
+      }
+      stopDemo();
+    };
+
+    const stopDemo = () => {
+      if (cancelled) return;
+      cancelled = true;
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      document.documentElement.classList.remove('is-demo-scrolling');
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+        window.removeEventListener(evt, onUserInterrupt);
+      });
+    };
+
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((evt) => {
+      window.addEventListener(evt, onUserInterrupt, { passive: true });
+    });
+
+    const waitForPreloader = () =>
+      new Promise((resolve) => {
+        if (!document.body.classList.contains('is-preloading')) {
+          resolve();
+          return;
+        }
+        const observer = new MutationObserver(() => {
+          if (!document.body.classList.contains('is-preloading')) {
+            observer.disconnect();
+            resolve();
+          }
+        });
+        observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        window.setTimeout(() => {
+          observer.disconnect();
+          resolve();
+        }, 5500);
+      });
+
+    const runShowcaseTabs = async () => {
+      const tabs = Array.from(document.querySelectorAll('.showcase-item[data-showcase-src]'));
+      if (tabs.length < 2) return;
+      showcasePaused = true;
+      for (let i = 1; i < tabs.length; i++) {
+        await new Promise((r) => window.setTimeout(r, 950));
+        if (cancelled) return;
+        tabs[i].click();
+      }
+      await new Promise((r) => window.setTimeout(r, 950));
+      showcasePaused = false;
+    };
+
+    waitForPreloader().then(() => {
+      if (cancelled) return;
+      window.setTimeout(() => {
+        if (cancelled) return;
+        document.documentElement.classList.add('is-demo-scrolling');
+
+        let lastTime = performance.now();
+        let exactY = window.scrollY;
+        const showcaseSection = document.getElementById('destacados');
+
+        const step = (now) => {
+          if (cancelled) return;
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+
+          if (!showcasePaused) {
+            exactY += speed * dt;
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+            if (exactY >= maxScroll) {
+              window.scrollTo(0, maxScroll);
+              stopDemo();
+              return;
+            }
+
+            window.scrollTo(0, exactY);
+
+            if (!showcaseDone && showcaseSection) {
+              const rect = showcaseSection.getBoundingClientRect();
+              if (rect.top <= window.innerHeight * 0.14 && rect.bottom >= window.innerHeight * 0.65) {
+                showcaseDone = true;
+                runShowcaseTabs().then(() => {
+                  lastTime = performance.now();
+                });
+              }
+            }
+          }
+
+          rafId = window.requestAnimationFrame(step);
+        };
+
+        rafId = window.requestAnimationFrame(step);
+      }, initialPause);
+    });
+  };
+
   window.addEventListener('pageshow', resetScrollToHome);
   window.addEventListener('load', resetScrollToHome);
   window.addEventListener('beforeunload', () => {
@@ -1212,6 +1331,7 @@
     initNavSpy();
     initMobileNav();
     initProcessCarouselDrag();
+    initDemoAutoScroll();
   };
 
   if (document.readyState === 'loading') {

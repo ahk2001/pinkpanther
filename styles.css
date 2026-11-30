@@ -81,6 +81,10 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.is-demo-scrolling {
+  scroll-behavior: auto !important;
+}
+
 body {
   margin: 0;
   padding: 0;
