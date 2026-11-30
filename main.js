@@ -1204,7 +1204,7 @@
     const speed = Number.isFinite(parsedSpeed) && parsedSpeed > 20 ? parsedSpeed : defaultSpeed;
 
     const parsedPause = Number(params.get('pause'));
-    const initialPause = Number.isFinite(parsedPause) && parsedPause >= 0 ? parsedPause : 1500;
+    const initialPause = Number.isFinite(parsedPause) && parsedPause >= 0 ? parsedPause : 5000;
 
     let cancelled = false;
     let rafId = null;
@@ -1251,6 +1251,25 @@
         }, 5500);
       });
 
+    const getShowcaseStopY = (section) => {
+      if (!section) return null;
+      const headerBox = section.querySelector('.section-header') || section;
+      const layoutBox = section.querySelector('.showcase-layout');
+      const topGap = window.innerWidth < 768 ? 52 : 58;
+      const headerTop = headerBox.getBoundingClientRect().top + window.scrollY;
+      let targetY = Math.max(0, headerTop - topGap);
+
+      // Se houver altura suficiente, garante também que a base do card fique visível na tela
+      if (layoutBox) {
+        const layoutBottom = layoutBox.getBoundingClientRect().bottom + window.scrollY;
+        const minForBottom = layoutBottom - window.innerHeight + 24;
+        if (minForBottom > targetY) {
+          targetY = minForBottom;
+        }
+      }
+      return targetY;
+    };
+
     const runShowcaseTabs = async () => {
       const tabs = Array.from(document.querySelectorAll('.showcase-item[data-showcase-src]'));
       if (tabs.length < 2) return;
@@ -1283,6 +1302,20 @@
             exactY += speed * dt;
             const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
+            if (!showcaseDone && showcaseSection) {
+              const stopY = getShowcaseStopY(showcaseSection);
+              if (stopY !== null && exactY >= stopY) {
+                exactY = stopY;
+                window.scrollTo(0, stopY);
+                showcaseDone = true;
+                runShowcaseTabs().then(() => {
+                  lastTime = performance.now();
+                });
+                rafId = window.requestAnimationFrame(step);
+                return;
+              }
+            }
+
             if (exactY >= maxScroll) {
               window.scrollTo(0, maxScroll);
               stopDemo();
@@ -1290,16 +1323,6 @@
             }
 
             window.scrollTo(0, exactY);
-
-            if (!showcaseDone && showcaseSection) {
-              const rect = showcaseSection.getBoundingClientRect();
-              if (rect.top <= window.innerHeight * 0.14 && rect.bottom >= window.innerHeight * 0.65) {
-                showcaseDone = true;
-                runShowcaseTabs().then(() => {
-                  lastTime = performance.now();
-                });
-              }
-            }
           }
 
           rafId = window.requestAnimationFrame(step);
