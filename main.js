@@ -1204,7 +1204,7 @@
     const speed = Number.isFinite(parsedSpeed) && parsedSpeed > 20 ? parsedSpeed : defaultSpeed;
 
     const parsedPause = Number(params.get('pause'));
-    const initialPause = Number.isFinite(parsedPause) && parsedPause >= 0 ? parsedPause : 5000;
+    const initialPause = Number.isFinite(parsedPause) && parsedPause >= 0 ? parsedPause : 8000;
 
     let cancelled = false;
     let rafId = null;
