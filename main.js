@@ -1234,40 +1234,37 @@
 
     const waitForPreloader = () =>
       new Promise((resolve) => {
-        if (!document.body.classList.contains('is-preloading')) {
+        const isDone = () =>
+          !document.body.classList.contains('is-preloading') &&
+          !document.getElementById('site-preloader');
+
+        if (isDone()) {
           resolve();
           return;
         }
         const observer = new MutationObserver(() => {
-          if (!document.body.classList.contains('is-preloading')) {
+          if (isDone()) {
             observer.disconnect();
             resolve();
           }
         });
-        observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        observer.observe(document.body, {
+          attributes: true,
+          attributeFilter: ['class'],
+          childList: true
+        });
         window.setTimeout(() => {
           observer.disconnect();
           resolve();
-        }, 5500);
+        }, 6500);
       });
 
     const getShowcaseStopY = (section) => {
       if (!section) return null;
       const headerBox = section.querySelector('.section-header') || section;
-      const layoutBox = section.querySelector('.showcase-layout');
-      const topGap = window.innerWidth < 768 ? 52 : 58;
+      const topGap = window.innerWidth < 768 ? 52 : 68;
       const headerTop = headerBox.getBoundingClientRect().top + window.scrollY;
-      let targetY = Math.max(0, headerTop - topGap);
-
-      // Se houver altura suficiente, garante também que a base do card fique visível na tela
-      if (layoutBox) {
-        const layoutBottom = layoutBox.getBoundingClientRect().bottom + window.scrollY;
-        const minForBottom = layoutBottom - window.innerHeight + 24;
-        if (minForBottom > targetY) {
-          targetY = minForBottom;
-        }
-      }
-      return targetY;
+      return Math.max(0, headerTop - topGap);
     };
 
     const runShowcaseTabs = async () => {
