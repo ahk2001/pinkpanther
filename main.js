@@ -521,10 +521,10 @@
       }
     };
 
+    let headerHeight = header.offsetHeight || 72;
     let morphRaf = null;
     const updateScroll = () => {
       morphRaf = null;
-      const headerHeight = header.offsetHeight || 72;
       const titleRect = title.getBoundingClientRect();
       const arrivedAtTop = titleRect.top <= headerHeight * 0.72;
 
@@ -542,6 +542,7 @@
     updateScroll();
     window.addEventListener('scroll', scheduleUpdateScroll, { passive: true });
     window.addEventListener('resize', () => {
+      headerHeight = header.offsetHeight || 72;
       fit();
       scheduleUpdateScroll();
     });
@@ -663,6 +664,23 @@
     track.addEventListener('pointercancel', stopDragging);
   };
 
+  const initHeroVisibilityPause = () => {
+    const hero = document.getElementById('hero');
+    const heroBg = hero?.querySelector('.hero-bg');
+    if (!hero || !heroBg || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        heroBg.classList.toggle('is-offscreen', !entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(hero);
+  };
+
   const initArtistParallax = () => {
     const section = document.getElementById('equipo');
     if (!section) return;
@@ -670,11 +688,15 @@
 
     let rafId = null;
     let lastClamped = null;
+    let isVisible = true;
 
     const update = () => {
       rafId = null;
+      if (!isVisible) return;
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight || 1;
+      if (rect.bottom < 0 || rect.top > vh) return;
+
       const total = vh + rect.height;
       const progress = ((vh - rect.top) / total) * 2 - 1;
       const clamped = Math.max(-1, Math.min(1, progress));
@@ -685,6 +707,17 @@
       section.style.setProperty('--artist-img-y', `${(clamped * -32).toFixed(2)}px`);
       section.style.setProperty('--artist-text-y', `${(clamped * 44).toFixed(2)}px`);
     };
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          isVisible = Boolean(entries[0]?.isIntersecting);
+          if (isVisible) onScroll();
+        },
+        { rootMargin: '120px 0px' }
+      );
+      observer.observe(section);
+    }
 
     const onScroll = () => {
       if (rafId === null) {
@@ -1340,6 +1373,7 @@
     resetScrollToHome();
     initWhatsAppTriage();
     initHeroScrollMorph();
+    initHeroVisibilityPause();
     initPreloader();
     initScrollReveal();
     initArtistParallax();
